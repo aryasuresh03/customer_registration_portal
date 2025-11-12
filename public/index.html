@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Customer Registration Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 900px; margin: auto; }
+    input, button, textarea { padding: 8px; margin: 6px 0; width: 100%; box-sizing: border-box; }
+    .row { display:flex; gap:10px; }
+    .col { flex:1; }
+    table { width:100%; border-collapse: collapse; margin-top: 12px; }
+    table, th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background:#f4f4f4; }
+  </style>
+</head>
+<body>
+  <h1>Customer Registration Portal</h1>
+
+  <section>
+    <h2>Add Customer</h2>
+    <form id="customerForm">
+      <input type="text" name="CompanyName" placeholder="Company Name" required />
+      <input type="email" name="CompanyMailID" placeholder="Company Mail ID" required />
+      <textarea name="CompanyAddress" placeholder="Company Address" rows="2" required></textarea>
+      <div class="row">
+        <input class="col" type="text" name="CompanyContact1" placeholder="Company Contact 1" required />
+        <input class="col" type="text" name="CompanyContact2" placeholder="Company Contact 2 (optional)" />
+      </div>
+      <input type="text" name="Country" placeholder="Country" required />
+      <button type="submit">Save Customer</button>
+    </form>
+    <div id="formMsg" style="margin-top:8px;color:green"></div>
+  </section>
+
+  <hr/>
+
+  <section>
+    <h2>Search Customers</h2>
+    <input type="text" id="searchBox" placeholder="Search by name, email, contact, or country" />
+    <button onclick="searchCustomers()">Search</button>
+    <button onclick="loadCustomers()">Clear</button>
+  </section>
+
+  <section>
+    <h2>Customer List</h2>
+    <table id="customerTable">
+      <thead>
+        <tr>
+          <th>ID</th><th>Name</th><th>Email</th><th>Address</th><th>Contact 1</th><th>Contact 2</th><th>Country</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
